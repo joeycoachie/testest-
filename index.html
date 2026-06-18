@@ -1,78 +1,107 @@
-import React, { useState } from 'react';
-import { Search, Database, Fingerprint, Activity, Terminal } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.O.E. | Intelligence Archive v4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@0,900;1,900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #e5e5e5; -webkit-font-smoothing: antialiased; }
+        .serif-header { font-family: 'Playfair Display', serif; }
+        .card { background-color: #0a0a0a; border: 1px solid #1a1a1a; transition: all 0.2s ease-in-out; }
+        .card:hover { border-color: #4CAF50; transform: translateY(-2px); background-color: #0f0f0f; }
+        .filter-btn.active { border-color: #4CAF50; color: #4CAF50; background-color: rgba(76, 175, 80, 0.1); }
+    </style>
+</head>
+<body class="min-h-screen p-6 md:p-12 lg:p-20">
 
-const MOELibraryV4_3 = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [activeFilter, setActiveFilter] = useState('ALL');
+<div class="max-w-[1400px] mx-auto">
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/10 pb-10 mb-10">
+        <div>
+            <p class="text-[#4CAF50] font-mono text-[10px] tracking-[0.3em] uppercase mb-4">Access Level: Architect (S-Rank)</p>
+            <h1 class="serif-header text-5xl md:text-7xl text-white tracking-tighter leading-none">
+                M.O.E. INTELLIGENCE <br> ARCHIVE
+            </h1>
+        </div>
+        <div class="text-left md:text-right mt-8 md:mt-0 font-mono text-[10px] text-gray-500 tracking-[0.2em] leading-relaxed uppercase">
+            <p>Database V4.0 // LIVE LEDGER</p>
+            <p>Internal Operating System</p>
+        </div>
+    </header>
 
-  const libraryDatabase = [
-    // --- DOMAIN S: STRATEGY & ARCHITECTURE (SYS-B) ---
-    { id: 'SYS-B001', type: 'MASTER', title: 'Blue Ocean Strategy', author: 'Kim & Mauborgne', category: 'Strategy' },
-    { id: 'SYS-B002', type: 'MASTER', title: 'The Startup Way', author: 'Eric Ries', category: 'Innovation' },
-    { id: 'SYS-B003', type: 'MASTER', title: 'Build', author: 'Tony Fadell', category: 'Productization' },
-    { id: 'SYS-B004', type: 'MASTER', title: 'The First 90 Days', author: 'Michael Watkins', category: 'Transition' },
-    { id: 'SYS-B005', type: 'MASTER', title: 'Chaos Monkeys', author: 'Garcia Martinez', category: 'Metrics' },
-    { id: 'SYS-B006', type: 'MASTER', title: 'Write Your Business Plan', author: 'Entrepreneur Media', category: 'Core' },
-    { id: 'SYS-B007', type: 'MASTER', title: 'The Personal MBA', author: 'Josh Kaufman', category: 'Business OS' },
-    { id: 'SYS-B008', type: 'MASTER', title: 'Insane Mode', author: 'Hamish McKenzie', category: 'Disruption' },
-    { id: 'SYS-B009', type: 'MASTER', title: 'Solved', author: 'Andrew Wear', category: 'Problem Solving' },
-    { id: 'SYS-B010', type: 'MASTER', title: 'Designing Here/Now', author: 'Core77', category: 'Architecture' },
-    { id: 'SYS-B011', type: 'MASTER', title: 'The Genuine Market', author: 'Zhu Haijiu', category: 'Action & Rule' },
-    { id: 'SYS-B012', type: 'MASTER', title: 'Contagious', author: 'Jonah Berger', category: 'Viral Mechanics' },
-    { id: 'SYS-B013', type: 'MASTER', title: 'Alien Thinking', author: 'Bouquet, Barsoux, Wade', category: 'Strategy' },
+    <div class="mb-12 border-b border-white/5 pb-8">
+        <input type="text" id="searchInput" onkeyup="render()" placeholder="SEARCH BY NAME OR AUTHOR..." 
+               class="w-full bg-[#0a0a0a] border border-[#222] px-6 py-4 text-sm font-mono uppercase tracking-widest text-white mb-6 focus:border-[#4CAF50] outline-none">
+        
+        <nav class="flex flex-wrap gap-3" id="filter-nav">
+            <button onclick="setFilter('ALL')" class="filter-btn active px-5 py-2 border border-[#222] text-[10px] font-mono uppercase tracking-widest transition-all">ALL ASSETS</button>
+            <button onclick="setFilter('SYS')" class="filter-btn px-5 py-2 border border-[#222] text-[10px] font-mono uppercase tracking-widest transition-all">SYS- (ENTERPRISE)</button>
+            <button onclick="setFilter('KIN')" class="filter-btn px-5 py-2 border border-[#222] text-[10px] font-mono uppercase tracking-widest transition-all">KIN- (HARDWARE)</button>
+            <button onclick="setFilter('MET')" class="filter-btn px-5 py-2 border border-[#222] text-[10px] font-mono uppercase tracking-widest transition-all">MET- (FUEL)</button>
+        </nav>
+    </div>
 
-    // --- DOMAIN P: PSYCHOLOGY & NEGOTIATION (SYS-P) ---
-    { id: 'SYS-P001', type: 'MASTER', title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', category: 'Systems 1/2' },
-    { id: 'SYS-P002', type: 'MASTER', title: 'The Almanack of Naval', author: 'Eric Jorgenson', category: 'Leverage' },
-    { id: 'SYS-P003', type: 'MASTER', title: 'Secrets of the Millionaire Mind', author: 'T. Harv Eker', category: 'Wealth' },
-    { id: 'SYS-P004', type: 'MASTER', title: 'The 48 Laws of Power', author: 'Robert Greene', category: 'Politics' },
-    { id: 'SYS-P005', type: 'MASTER', title: 'Think Again', author: 'Adam Grant', category: 'Unlearning' },
-    { id: 'SYS-P006', type: 'MASTER', title: 'The 7 Habits', author: 'Stephen Covey', category: 'Habits' },
-    { id: 'SYS-P007', type: 'MASTER', title: 'Think and Grow Rich', author: 'Napoleon Hill', category: 'Mindset' },
-    { id: 'SYS-P008', type: 'MASTER', title: '101 Essays', author: 'Brianna Wiest', category: 'Reprogramming' },
-    { id: 'SYS-P009', type: 'MASTER', title: 'Super Control Techniques', author: 'Cao Junli', category: 'Negotiation' },
+    <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+</div>
 
-    // --- DOMAIN E: ECONOMICS, GAME THEORY & SYSTEMS (SYS-E) ---
-    { id: 'SYS-E001', type: 'MASTER', title: '50 Economics Classics', author: 'Tom Butler-Bowdon', category: 'Macro' },
-    { id: 'SYS-E002', type: 'MASTER', title: 'The Great Economists', author: 'Linda Yueh', category: 'Macro' },
-    { id: 'SYS-E003', type: 'MASTER', title: 'Fifty Things That Made the Modern Economy', author: 'Tim Harford', category: 'Systems' },
-    { id: 'SYS-E004', type: 'MASTER', title: 'Game Theory', author: 'Ken Binmore', category: 'Strategy' },
-    { id: 'SYS-E005', type: 'MASTER', title: 'Negotiating 101', author: 'Peter Sander', category: 'Tactics' },
-    { id: 'SYS-E006', type: 'MASTER', title: 'Million Dollar Math', author: 'Hugh Barker', category: 'Risk' },
-    { id: 'SYS-E007', type: 'MASTER', title: 'The Black Swan', author: 'Nassim Taleb', category: 'Risk' },
+<script>
+const libraryDatabase = [
+    { id: 'SYS-B001', type: 'MASTER', title: 'Blue Ocean Strategy', author: 'Kim & Mauborgne', description: 'Strategy' },
+    { id: 'SYS-B002', type: 'MASTER', title: 'The Startup Way', author: 'Eric Ries', description: 'Innovation Scale' },
+    { id: 'SYS-B003', type: 'MASTER', title: 'Build', author: 'Tony Fadell', description: 'Productization' },
+    { id: 'SYS-B004', type: 'MASTER', title: 'The First 90 Days', author: 'Michael Watkins', description: 'Transition' },
+    { id: 'SYS-B005', type: 'MASTER', title: 'Chaos Monkeys', author: 'Antonio Garcia Martinez', description: 'Ads & Metrics' },
+    { id: 'SYS-B006', type: 'MASTER', title: 'Write Your Business Plan', author: 'Entrepreneur Media', description: 'Core' },
+    { id: 'SYS-B007', type: 'MASTER', title: 'The Personal MBA', author: 'Josh Kaufman', description: 'Business OS' },
+    { id: 'SYS-B008', type: 'MASTER', title: 'Insane Mode', author: 'Hamish McKenzie', description: 'Disruption' },
+    { id: 'SYS-B009', type: 'MASTER', title: 'Solved', author: 'Andrew Wear', description: 'Problem Solving' },
+    { id: 'SYS-B010', type: 'MASTER', title: 'Designing Here/Now', author: 'Core77', description: 'Architecture' },
+    { id: 'SYS-B011', type: 'MASTER', title: 'The Genuine Market', author: 'Zhu Haijiu', description: 'Action & Rule' },
+    { id: 'SYS-B012', type: 'MASTER', title: 'Contagious', author: 'Jonah Berger', description: 'Viral Mechanics' },
+    { id: 'SYS-B013', type: 'MASTER', title: 'Alien Thinking', author: 'Bouquet, Barsoux, Wade', description: 'Innovation Strategy' },
+    { id: 'SYS-P001', type: 'MASTER', title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', description: 'Systems 1 & 2' },
+    { id: 'SYS-P002', type: 'MASTER', title: 'The Almanack of Naval', author: 'Eric Jorgenson', description: 'Leverage' },
+    { id: 'SYS-P003', type: 'MASTER', title: 'Secrets of the Millionaire Mind', author: 'T. Harv Eker', description: 'Wealth' },
+    { id: 'SYS-P004', type: 'MASTER', title: 'The 48 Laws of Power', author: 'Robert Greene', description: 'Politics' },
+    { id: 'SYS-P005', type: 'MASTER', title: 'Think Again', author: 'Adam Grant', description: 'Unlearning' },
+    { id: 'SYS-P008', type: 'MASTER', title: '101 Essays', author: 'Brianna Wiest', description: 'Reprogramming' },
+    { id: 'SYS-P009', type: 'MASTER', title: 'Super Control Techniques', author: 'Cao Junli', description: 'Negotiation' },
 
-    // --- DOMAIN T: TECHNOLOGY & FUTURE SCENARIOS (SYS-T) ---
-    { id: 'SYS-T001', type: 'MASTER', title: 'Simply AI', author: 'DK', category: 'Future Systems' },
-    { id: 'SYS-T002', type: 'MASTER', title: 'The Art of Invisibility', author: 'Kevin Mitnick', category: 'Security' },
-    { id: 'SYS-T003', type: 'MASTER', title: 'The Messenger', author: 'Peter Loftus', category: 'Bio-Biz' },
-    { id: 'SYS-T004', type: 'MASTER', title: 'Earth: The Sequel', author: 'Fred Krupp', category: 'Future' },
-    { id: 'SYS-T005', type: 'MASTER', title: 'The Singularity is Near', author: 'Ray Kurzweil', category: 'Technology' },
+      // --- Economics ---
+    { id: 'SYS-E001', type: 'MASTER', title: '50 Economics Classics', author: 'Tom Butler-Bowdon', description: 'Macro' },
+    { id: 'SYS-E002', type: 'MASTER', title: 'The Great Economists', author: 'Linda Yueh', description: 'Macro' },
+    { id: 'SYS-E003', type: 'MASTER', title: 'Fifty Things That Made the Modern Economy', author: 'Tim Harford', description: 'Systems' },
+    { id: 'SYS-E004', type: 'MASTER', title: 'Game Theory', author: 'Ken Binmore', description: 'Strategy' },
+    { id: 'SYS-E005', type: 'MASTER', title: 'Negotiating 101', author: 'Peter Sander', description: 'Tactics' },
+    { id: 'SYS-E006', type: 'MASTER', title: 'Million Dollar Math', author: 'Hugh Barker', description: 'EV & Risk' },
+    { id: 'SYS-E007', type: 'MASTER', title: 'The Black Swan', author: 'Nassim Taleb', description: 'Risk Asymmetry' },
 
-    // --- DOMAIN C: CULTURE, HISTORY & HUMANITY (SYS-C) ---
-    { id: 'SYS-C001', type: 'MASTER', title: '#NewPower', author: 'Heimans & Timms', category: 'Community' },
-    { id: 'SYS-C002', type: 'MASTER', title: 'Lu Xun\'s Essays', author: 'Lu Xun', category: 'Culture' },
-    { id: 'SYS-C003', type: 'MASTER', title: 'The True Story of Ah Q', author: 'Lu Xun', category: 'Ego Death' },
-    { id: 'SYS-C004', type: 'MASTER', title: 'Straight to Hell', author: 'John LeFevre', category: 'Finance Culture' },
-    { id: 'SYS-C005', type: 'MASTER', title: 'The Governance of China IV', author: 'Xi Jinping', category: 'Sovereignty' },
+    // --- Technology & Future (T) ---
+    { id: 'SYS-T001', type: 'MASTER', title: 'Simply AI', author: 'DK', description: 'Technology' },
+    { id: 'SYS-T002', type: 'MASTER', title: 'The Art of Invisibility', author: 'Kevin Mitnick', description: 'Security' },
+    { id: 'SYS-T003', type: 'MASTER', title: 'The Messenger', author: 'Peter Loftus', description: 'Bio-Biz' },
+    { id: 'SYS-T004', type: 'MASTER', title: 'Earth: The Sequel', author: 'Fred Krupp', description: 'Future Scenarios' },
+    { id: 'SYS-T005', type: 'MASTER', title: 'The Singularity is Near', author: 'Ray Kurzweil', description: 'Future Scenarios' },
 
-    // --- DOMAIN KIN: HARDWARE / BIOMECHANICS (KIN-B) ---
-    { id: 'KIN-B001', type: 'MASTER', title: 'Becoming Supernatural', author: 'Dr. Joe Dispenza', category: 'Hardware' },
-    { id: 'KIN-B002', type: 'MASTER', title: 'The Power of Now', author: 'Eckhart Tolle', category: 'Presence' },
-    { id: 'KIN-B003', type: 'MASTER', title: 'Cubed', author: 'Erno Rubik', category: 'Spatial Dynamics' },
-    { id: 'KIN-B004', type: 'MASTER', title: 'The Lincoln Highway', author: 'Amor Towles', category: 'Narrative' },
-    { id: 'KIN-B005', type: 'MASTER', title: 'When Breath Becomes Air', author: 'Paul Kalanithi', category: 'Mortality' },
-    { id: 'KIN-B006', type: 'MASTER', title: 'Philanthropy', author: 'Paul Vallely', category: 'Legacy' },
-    { id: 'KIN-B007', type: 'MASTER', title: 'The Human Brain', author: 'Susan Greenfield', category: 'Cognitive RAM' },
-    { id: 'KIN-B008', type: 'MASTER', title: 'Skeptics\' Guide', author: 'Steven Novella', category: 'Logic' },
-    { id: 'KIN-B009', type: 'MASTER', title: 'Particle at the End of the Universe', author: 'Sean Carroll', category: 'Physics' },
-    { id: 'KIN-B010', type: 'MASTER', title: 'Woo\'s Wonderful World of Math', author: 'Eddie Woo', category: 'Math' },
-    { id: 'KIN-B011', type: 'MASTER', title: 'Amazing Memory', author: 'Dominic O\'Brien', category: 'Focus' },
-    { id: 'KIN-B012', type: 'CLIENT', title: 'Your Intuition Led You Here', author: 'Naranjo & Vargas', category: 'Rituals' },
-    { id: 'KIN-B013', type: 'OFFLINE', title: 'White Nights', author: 'Fyodor Dostoyevsky', category: 'Decompression' },
-    { id: 'KIN-B014', type: 'MASTER', title: 'Before We Forget Kindness', author: 'Toshikazu Kawaguchi', category: 'Decompression' },
-    { id: 'KIN-B015', type: 'MASTER', title: 'Quantum Mechanics', author: 'Susskind & Friedman', category: 'Physics' },
+    // --- KIN- (HARDWARE / BIOMECHANICS / DECOMPRESSION) ---
+    { id: 'KIN-B001', title: 'Becoming Supernatural', author: 'Dr. Joe Dispenza', type: 'KIN' },
+    { id: 'KIN-B002', title: 'The Power of Now', author: 'Eckhart Tolle', type: 'KIN' },
+    { id: 'KIN-B003', title: 'Cubed', author: 'Erno Rubik', type: 'KIN' },
+    { id: 'KIN-B004', title: 'The Lincoln Highway', author: 'Amor Towles', type: 'KIN' },
+    { id: 'KIN-B005', title: 'When Breath Becomes Air', author: 'Paul Kalanithi', type: 'KIN' },
+    { id: 'KIN-B006', title: 'Philanthropy', author: 'Paul Vallely', type: 'KIN' },
+    { id: 'KIN-B007', title: 'The Human Brain', author: 'Susan Greenfield', type: 'KIN' },
+    { id: 'KIN-B008', title: 'The Skeptics\' Guide to the Universe', author: 'Steven Novella', type: 'KIN' },
+    { id: 'KIN-B009', title: 'The Particle at the End of the Universe', author: 'Sean Carroll', type: 'KIN' },
+    { id: 'KIN-B010', title: 'Woo\'s Wonderful World of Math', author: 'Eddie Woo', type: 'KIN' },
+    { id: 'KIN-B011', title: 'Amazing Memory', author: 'Dominic O\'Brien', type: 'KIN' },
+    { id: 'KIN-B012', title: 'Your Intuition Led You Here', author: 'Naranjo & Vargas', type: 'KIN' },
+    { id: 'KIN-B013', title: 'White Nights', author: 'Fyodor Dostoyevsky', type: 'KIN' },
+    { id: 'KIN-B014', title: 'Before We Forget Kindness', author: 'Toshikazu Kawaguchi', type: 'KIN' },
+    { id: 'KIN-B015', title: 'Quantum Mechanics: The Theoretical Minimum', author: 'Susskind & Friedman', type: 'KIN' },
 
-    // --- DOMAIN KIN-N: NEUROSCIENCE CORE (KIN-N) ---
+  // --- DOMAIN KIN-N: NEUROSCIENCE CORE (KIN-N) ---
     { id: 'KIN-N001', type: 'MASTER', title: 'Neuroscience Mod 1: Fundamental Concepts', author: 'Efficient Coach', category: 'Neuroanatomy' },
     { id: 'KIN-N002', type: 'MASTER', title: 'Neuroscience Mod 2: Memory', author: 'Efficient Coach', category: 'Cognitive RAM' },
     { id: 'KIN-N003', type: 'MASTER', title: 'Neuroscience Mod 3: Learning', author: 'Efficient Coach', category: 'Neuroplasticity' },
@@ -83,135 +112,49 @@ const MOELibraryV4_3 = () => {
     { id: 'KIN-N008', type: 'MASTER', title: 'Neuroscience Mod 8: Addictions (Treatment)', author: 'Efficient Coach', category: 'Therapy' },
     { id: 'KIN-N009', type: 'MASTER', title: 'Neuroscience Mod 9: Motivation', author: 'Efficient Coach', category: 'Ventral Striatum' },
     { id: 'KIN-N010', type: 'MASTER', title: 'Neuroscience Mod 10: Everyday Life', author: 'Efficient Coach', category: 'Optimization' },
+    
+   // --- MET- (FUEL / METABOLICS) ---
+    { id: 'MET-001', title: 'Healthbar SOP v1.0', author: 'Architect', type: 'MET' },
+    { id: 'MET-002', title: 'The 3L Fluid Command', author: 'Architect', type: 'MET' },
+    { id: 'MET-003', title: 'Clinical Thermodynamics', author: 'Pending', type: 'MET' },
+    // Add new books here following the format above
+];
 
-    // --- DOMAIN MET: FUEL / METABOLICS (MET-) ---
-    { id: 'MET-001', type: 'MASTER', title: 'Healthbar SOP v1.0', author: 'Internal', category: 'Floor Logic' },
-    { id: 'MET-002', type: 'CLIENT', title: 'The 3L Fluid Command', author: 'Internal', category: 'Hydration' },
-    { id: 'MET-003', type: 'OFFLINE', title: 'Clinical Thermodynamics', author: 'Pending', category: 'Fuel' }
-  ];
+let currentFilter = 'ALL';
 
-  const filterOptions = [
-    { label: 'ALL ASSETS', prefix: 'ALL' },
-    { label: 'SYS- (ENTERPRISE)', prefix: 'SYS' },
-    { label: 'KIN- (HARDWARE)', prefix: 'KIN' },
-    { label: 'MET- (FUEL)', prefix: 'MET' }
-  ];
+function setFilter(filter) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.includes(filter));
+    });
+    render();
+}
 
-  const filteredAssets = libraryDatabase.filter(asset => {
-    const matchesFilter = activeFilter === 'ALL' || asset.id.startsWith(activeFilter);
-    const matchesSearch = asset.title.toLowerCase().includes(sexarchTerm.toLowerCase()) || 
-                          asset.author.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          asset.id.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesFilter && matchesSearch;
-  });
+function render() {
+    const searchTerm = document.getElementById('searchInput').value.toUpperCase();
+    const grid = document.getElementById('archive-grid');
+    grid.innerHTML = '';
+    
+    const filtered = libraryDatabase.filter(book => {
+        const matchesFilter = currentFilter === 'ALL' || book.id.startsWith(currentFilter);
+        const matchesSearch = book.title.toUpperCase().includes(searchTerm) || book.author.toUpperCase().includes(searchTerm);
+        return matchesFilter && matchesSearch;
+    });
 
-  return (
-    <div className="bg-[#050505] min-h-screen text-gray-200 p-8 font-sans selection:bg-[#4CAF50] selection:text-black">
-      <div className="max-w-[1400px] mx-auto">
-        
-        {/* Header Architecture */}
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-[#222] pb-8 mb-8">
-          <div className="mb-6 md:mb-0">
-            <p className="text-[#4CAF50] font-mono text-xs font-bold uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
-              <Terminal size={14} /> Access Level: Architect (S-Rank)
-            </p>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-none mb-2">
-              THE M.O.E. ARCHIVE
-            </h1>
-            <p className="text-gray-500 font-mono text-xs tracking-widest uppercase">Intelligence Core v4.3 // Live Database</p>
-          </div>
-          <div className="flex gap-4">
-            <div className="bg-[#111] border border-[#222] px-4 py-2 flex flex-col items-center justify-center">
-              <span className="text-[#4CAF50] font-mono text-lg">{libraryDatabase.length}</span>
-              <span className="text-[10px] text-gray-500 uppercase tracking-widest">Total Nodes</span>
+    filtered.forEach(book => {
+        grid.innerHTML += `
+            <div class="card p-6 flex flex-col h-full">
+                <span class="text-[#4CAF50] font-mono text-[9px] mb-4">${book.id}</span>
+                <h3 class="serif-header text-xl text-white mb-2 leading-tight">${book.title}</h3>
+                <p class="font-mono text-[10px] text-gray-500 uppercase mb-auto">${book.author}</p>
+                <div class="mt-4 pt-4 border-t border-white/5 text-[10px] font-mono text-[#4CAF50]">${book.description}</div>
             </div>
-          </div>
-        </header>
+        `;
+    });
+    document.getElementById('asset-count').textContent = `${filtered.length} ASSETS RENDERED`;
+}
 
-        {/* Search & Filter Controls */}
-        <div className="bg-[#0a0a0a] border border-[#222] p-6 mb-10 shadow-lg">
-          <div className="relative mb-6">
-            <Search className="absolute left-4 top-3.5 text-gray-600" size={18} />
-            <input 
-              type="text"
-              placeholder="QUERY LEDGER BY TITLE, AUTHOR, OR ID..."
-              className="w-full bg-[#111] border border-[#333] py-3 pl-12 pr-4 font-mono text-xs uppercase tracking-widest text-white placeholder-gray-600 focus:outline-none focus:border-[#4CAF50] transition-colors"
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
-          
-          <div className="flex flex-wrap gap-3">
-            {filterOptions.map((filter) => (
-              <button
-                key={filter.prefix}
-                onClick={() => setActiveFilter(filter.prefix)}
-                className={`px-4 py-2 font-mono text-[10px] uppercase tracking-widest transition-all duration-300 border ${
-                  activeFilter === filter.prefix 
-                    ? 'border-[#4CAF50] text-[#4CAF50] bg-[#4CAF50]/10' 
-                    : 'border-[#333] text-gray-500 hover:border-gray-400 hover:text-gray-300 bg-transparent'
-                }`}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Master Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredAssets.map(asset => {
-            const isOffline = asset.type === 'OFFLINE';
-            const isClient = asset.type === 'CLIENT';
-            
-            return (
-              <div 
-                key={asset.id} 
-                className={`p-5 flex flex-col h-full transition-all duration-300 ${
-                  isOffline ? 'bg-black border border-dashed border-[#333] opacity-60' :
-                  isClient ? 'bg-[#080808] border border-[#1a1a1a] hover:border-blue-500/50' :
-                  'bg-[#111] border border-[#222] hover:border-[#4CAF50] hover:-translate-y-1 hover:bg-[#0a0a0a]'
-                }`}
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <span className={`font-mono text-[10px] font-bold tracking-widest ${
-                    isOffline ? 'text-gray-600' :
-                    isClient ? 'text-blue-400' :
-                    'text-[#4CAF50]'
-                  }`}>
-                    {asset.id}
-                  </span>
-                  <span className={`text-[9px] px-2 py-0.5 rounded-sm uppercase tracking-widest border ${
-                    isOffline ? 'bg-[#111] text-gray-500 border-[#333]' :
-                    isClient ? 'bg-blue-900/20 text-blue-400 border-blue-900/50' :
-                    'bg-[#4CAF50]/10 text-[#4CAF50] border-[#4CAF50]/30'
-                  }`}>
-                    {asset.type}
-                  </span>
-                </div>
-                
-                <h3 className={`font-serif text-lg leading-tight mb-2 ${isOffline ? 'text-gray-500' : 'text-gray-100'}`}>
-                  {asset.title}
-                </h3>
-                
-                <div className="mt-auto pt-4 flex justify-between items-end border-t border-[#222]/50">
-                  <span className="font-sans text-xs text-gray-500">{asset.author}</span>
-                  <span className="font-mono text-[9px] text-gray-600 uppercase bg-[#000] px-1.5 py-0.5">{asset.category}</span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {filteredAssets.length === 0 && (
-          <div className="text-center py-20 border border-dashed border-[#333]">
-            <Database className="mx-auto mb-4 text-gray-700" size={32} />
-            <p className="font-mono text-sm text-gray-500 tracking-widest">NO ASSETS FOUND FOR THIS QUERY</p>
-          </div>
-        )}
-
-      </div>
-    </div>
-  );
-};
-
-export default MOELibraryV4_3;
+render();
+</script>
+</body>
+</html>
